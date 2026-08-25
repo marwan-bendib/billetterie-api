@@ -4,25 +4,56 @@
   <style>
     body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
     li { padding: 8px; background: #f0f0f0; margin: 4px 0; border-radius: 6px; }
+    input { padding: 8px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+    button { padding: 8px 16px; cursor: pointer; }
   </style>
 </head>
 <body>
   <h1>Participants</h1>
+
+  <!-- le formulaire -->
+  <input id="nom" placeholder="Nom">
+  <input id="email" placeholder="Email">
+  <button onclick="ajouter()">Ajouter</button>
+
   <ul id="liste"></ul>
 
   <script>
-    // 1. appeler l'API (GET /liste)
-    fetch("http://localhost:5001/liste")
-      .then(reponse => reponse.json())        // 2. transformer le JSON reçu
-      .then(participants => {
-        // 3. pour chaque participant, créer une ligne à l'écran
-        const ul = document.getElementById("liste");
-        participants.forEach(p => {
-          const li = document.createElement("li");
-          li.textContent = p.nom + " — " + p.email;
-          ul.appendChild(li);
+    const API = "http://localhost:5001";
+
+    // lire et afficher la liste
+    function charger() {
+      fetch(API + "/liste")
+        .then(r => r.json())
+        .then(participants => {
+          const ul = document.getElementById("liste");
+          ul.innerHTML = "";                     // on vide avant de réafficher
+          participants.forEach(p => {
+            const li = document.createElement("li");
+            li.textContent = p.nom + " — " + p.email;
+            ul.appendChild(li);
+          });
         });
+    }
+
+    // envoyer un POST quand on clique "Ajouter"
+    function ajouter() {
+      const nom = document.getElementById("nom").value;
+      const email = document.getElementById("email").value;
+
+      fetch(API + "/participants", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nom: nom, email: email })
+      })
+      .then(() => {
+        document.getElementById("nom").value = "";     // on vide les champs
+        document.getElementById("email").value = "";
+        charger();                                       // on rafraîchit la liste
       });
+    }
+
+    charger();  // au chargement de la page, on affiche la liste
   </script>
 </body>
 </html>

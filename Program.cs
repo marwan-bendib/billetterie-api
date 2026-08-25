@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCors();
-builder.Services.AddDbContext<AppDb>(o => o.UseSqlite("Data Source=participants.db"));
+builder.Services.AddDbContext<AppDb>(o => o.UseSqlite("Data Source=donnees/participants.db"));
 var app = builder.Build();
 app.UseCors(p => p.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 
