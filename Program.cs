@@ -16,6 +16,28 @@ app.MapPost("/participants", async (Participant p, AppDb db) =>
 });
 
 app.MapGet("/liste", async (AppDb db) => await db.Participants.ToListAsync());
+// PUT : modifier le participant qui a cet Id
+app.MapPut("/participants/{id}", async (int id, Participant modif, AppDb db) =>
+{
+    var p = await db.Participants.FindAsync(id);   // on retrouve le bon
+    if (p is null) return Results.NotFound();       // il n'existe pas → 404
+
+    p.Nom = modif.Nom;                              // on met à jour ses champs
+    p.Email = modif.Email;
+    await db.SaveChangesAsync();                     // on enregistre dans la base
+    return Results.Ok(p);
+});
+
+// DELETE : supprimer le participant qui a cet Id
+app.MapDelete("/participants/{id}", async (int id, AppDb db) =>
+{
+    var p = await db.Participants.FindAsync(id);
+    if (p is null) return Results.NotFound();
+
+    db.Participants.Remove(p);
+    await db.SaveChangesAsync();
+    return Results.Ok();
+});
 
 app.Run();
 
