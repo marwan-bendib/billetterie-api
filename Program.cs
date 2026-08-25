@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddCors();
 builder.Services.AddDbContext<AppDb>(o => o.UseSqlite("Data Source=participants.db"));
 var app = builder.Build();
+app.UseCors(p => p.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
 
 // crée le fichier de base au premier démarrage
 using (var scope = app.Services.CreateScope())

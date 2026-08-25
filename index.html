@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+    li { padding: 8px; background: #f0f0f0; margin: 4px 0; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Participants</h1>
+  <ul id="liste"></ul>
+
+  <script>
+    // 1. appeler l'API (GET /liste)
+    fetch("http://localhost:5001/liste")
+      .then(reponse => reponse.json())        // 2. transformer le JSON reçu
+      .then(participants => {
+        // 3. pour chaque participant, créer une ligne à l'écran
+        const ul = document.getElementById("liste");
+        participants.forEach(p => {
+          const li = document.createElement("li");
+          li.textContent = p.nom + " — " + p.email;
+          ul.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>
